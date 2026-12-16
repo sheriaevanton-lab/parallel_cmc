@@ -12,7 +12,6 @@ struct LocalGeometry {
 
   int rank;
   std::size_t lx, ly;
-  // Number of interior nodes before this block on each axis.
   std::size_t offset_x, offset_y;
   int left, right, bottom, top;
 };

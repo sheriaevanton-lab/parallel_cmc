@@ -4,8 +4,8 @@
 #include <stdexcept>
 
 Decomposition make_decomposition(std::size_t M, std::size_t N, int num_proc) {
-  if (num_proc <= 0 || (num_proc & (num_proc - 1))) {
-    throw std::runtime_error("number of processes has to be a power of two");
+  if (num_proc <= 0) {
+    throw std::runtime_error("number of processes must be positive");
   }
   if (M < 2 || N < 2) {
     throw std::runtime_error("M and N must be at least 2");
@@ -17,7 +17,9 @@ Decomposition make_decomposition(std::size_t M, std::size_t N, int num_proc) {
   const std::size_t size = static_cast<std::size_t>(num_proc);
   double best_score = std::numeric_limits<double>::infinity();
 
-  for (std::size_t px = 1; px <= size; px *= 2) {
+  for (std::size_t px = 1; px <= size; ++px) {
+    if (size % px != 0)
+      continue;
     const std::size_t py = size / px;
     if (px > Kx || py > Ky)
       continue;

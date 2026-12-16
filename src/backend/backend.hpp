@@ -26,7 +26,7 @@ public:
   }
 };
 
-enum class BackendKind { Sequential, OpenMP, MPI };
+enum class BackendKind { Sequential, OpenMP, MPI, Hybrid, CUDA };
 
 inline std::optional<BackendKind> parseBackendKind(const std::string &s) {
   if (s == "seq")
@@ -35,5 +35,9 @@ inline std::optional<BackendKind> parseBackendKind(const std::string &s) {
     return BackendKind::OpenMP;
   if (s == "mpi")
     return BackendKind::MPI;
+  if (s == "hybrid")
+    return BackendKind::Hybrid;
+  if (s == "cuda")
+    return BackendKind::CUDA;
   return std::nullopt;
 }

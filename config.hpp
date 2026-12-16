@@ -10,4 +10,6 @@ struct Config {
   int max_iter;
   std::string output_path;
   BackendKind backend;
+  bool profile = false;
+  bool output = true;
 };

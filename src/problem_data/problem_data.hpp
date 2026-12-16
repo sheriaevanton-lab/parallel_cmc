@@ -21,13 +21,11 @@ public:
   std::vector<double> v0;
   std::vector<double> B;
 
-  // Segments of the physical boundary adjacent to this block.
   std::vector<double> v0_bottom;
   std::vector<double> v0_top;
   std::vector<double> v0_left;
   std::vector<double> v0_right;
 
-  // Map global interior coordinates in this block to a local vector index.
   std::size_t index(std::size_t i, std::size_t j) const {
     return (i - 1 - offset_x) + (j - 1 - offset_y) * nx;
   }

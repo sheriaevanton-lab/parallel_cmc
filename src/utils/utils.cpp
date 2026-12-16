@@ -93,7 +93,11 @@ std::optional<Config> parseArgs(int argc, char *argv[]) {
         throw std::runtime_error("unknown backend type");
       }
       config.backend = *k;
-    } else if (key == "--M")
+    } else if (key == "--profile")
+      config.profile = true;
+    else if (key == "--no-output")
+      config.output = false;
+    else if (key == "--M")
       config.M = std::stoi(next());
     else if (key == "--N")
       config.N = std::stoi(next());
@@ -120,16 +124,25 @@ std::optional<Config> parseArgs(int argc, char *argv[]) {
   if (config.M < 2 || config.N < 2)
     throw std::runtime_error("M and N must be at least 2");
 
+  if (config.max_iter < 1 || !std::isfinite(config.delta) || config.delta < 0)
+    throw std::runtime_error("max-iter must be positive and delta nonnegative");
+
   return config;
 }
 
 void printUsage() {
   std::cout << "usage: prog [options]\n"
-               "  -b, --backend seq|openmp|mpi\n"
+#if defined(SEQ_ONLY)
+               "  -b, --backend seq\n"
+#elif defined(WITH_CUDA)
+               "  -b, --backend seq|openmp|mpi|hybrid|cuda\n"
+#else
+               "  -b, --backend seq|openmp|mpi|hybrid (make cuda for CUDA)\n"
+#endif
                "      --M <int>   --N <int>\n"
                "      --xmin --xmax --ymin --ymax <double>\n"
                "      --delta <double>   --max-iter <int>\n"
-               "  -o, --output <file>\n";
+               "  -o, --output <file>   --no-output   --profile\n";
 }
 
 void saveSolutionCsv(const std::string &path, const std::vector<double> &w,
